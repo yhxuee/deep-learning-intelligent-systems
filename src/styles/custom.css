@@ -1,4 +1,12 @@
 /* Small, theme-aware additions on top of Starlight's defaults. */
+.sl-markdown-content {
+  font-family: 'DLIS PingFang SC', 'PingFang SC', 'PingFang UI SC', var(--__sl-font);
+}
+
+.sl-markdown-content:lang(zh-TW) {
+  font-family: 'DLIS PingFang TC', 'PingFang TC', 'PingFang UI TC', var(--__sl-font);
+}
+
 .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
 .sl-markdown-content table { display: block; overflow-x: auto; }
 .tier { font-size: var(--sl-text-xs); font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 0.25rem; white-space: nowrap; }

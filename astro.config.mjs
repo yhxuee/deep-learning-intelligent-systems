@@ -12,6 +12,7 @@ import remarkBaseLinks from './src/plugins/remark-base-links.mjs';
 const SITE = process.env.SITE ?? 'https://yhxuee.github.io';
 const BASE = process.env.BASE ?? '/deep-learning-intelligent-systems';
 const REPO = process.env.REPO_URL ?? 'https://github.com/yhxuee/deep-learning-intelligent-systems';
+const localPingFangCss = './src/styles/pingfang-local/fonts.css';
 
 /** Sidebar entry for a Core unit: a collapsible ten-page group once the unit is a chapter folder. */
 const UNIT_NAMES = {
@@ -52,7 +53,11 @@ export default defineConfig({
       editLink: { baseUrl: `${REPO}/edit/main/` },
       lastUpdated: true,
       components: { MarkdownContent: './src/components/MarkdownContent.astro' },
-      customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+      customCss: [
+        'katex/dist/katex.min.css',
+        './src/styles/custom.css',
+        ...(existsSync(new URL(localPingFangCss, import.meta.url)) ? [localPingFangCss] : []),
+      ],
       head: [
         { tag: 'link', attrs: { rel: 'alternate', type: 'text/plain', title: 'llms.txt', href: `${BASE}/llms.txt` } },
         { tag: 'script', attrs: { type: 'module', src: `${BASE}/widgets/dlis-widgets.js` } },
