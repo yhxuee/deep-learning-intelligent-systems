@@ -1,10 +1,15 @@
 /* Small, theme-aware additions on top of Starlight's defaults. */
 .sl-markdown-content {
-  font-family: 'DLIS PingFang SC', 'PingFang SC', 'PingFang UI SC', var(--__sl-font);
+  --dlis-prose-cjk-font: 'DLIS PingFang SC', 'PingFang SC', 'PingFang UI SC';
+  font-family: 'SF Pro', var(--dlis-prose-cjk-font), var(--__sl-font);
 }
 
 .sl-markdown-content:lang(zh-TW) {
-  font-family: 'DLIS PingFang TC', 'PingFang TC', 'PingFang UI TC', var(--__sl-font);
+  --dlis-prose-cjk-font: 'DLIS PingFang TC', 'PingFang TC', 'PingFang UI TC';
+}
+
+.sl-markdown-content:lang(en) {
+  font-family: 'SF Pro', system-ui, var(--dlis-prose-cjk-font), var(--__sl-font);
 }
 
 .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
